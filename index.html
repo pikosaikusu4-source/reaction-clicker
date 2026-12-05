@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ポムのリアクションラボ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><span class="brand-mark">P</span><span>REACTION LAB</span><span class="version">PROTOTYPE / 0.2</span></div><button class="quiet" id="reset">↻ リセット</button></header>
+<div class="layout">
+<section class="play" aria-label="ゲーム画面">
+  <div class="stage" id="stage">
+    <div class="stage-header"><span><i></i> まったり広場</span><span class="stage-label" id="stateLabel">待機中</span></div>
+    <div class="ground-shadow"></div>
+    <button class="character" id="character" aria-label="ポムの体をクリック">
+      <img id="characterImage" src="assets/characters/idle.svg" alt="後ろ向きの丸い動物マスコット" draggable="false">
+      <span class="tap-hint" id="hint">クリックしてね</span>
+    </button>
+    <div class="burst" id="burst" aria-hidden="true">
+      <span class="spark spark-a">✦</span><span class="spark spark-b">✧</span><span class="spark spark-c">✦</span>
+      <img id="effectImage" src="assets/effects/poop.svg" alt="">
+      <strong>ポン！</strong>
+    </div>
+    <div id="popLayer" aria-hidden="true"></div>
+    <div class="caption-bar" id="message" aria-live="polite">ポムをクリックして、リアクションを集めよう。</div>
+  </div>
+  <div class="under"><span>マウスで操作　・　連打するとゲージアップ</span><span class="offline"><i></i> オフライン対応</span></div>
+</section>
+<aside class="panel">
+   <div class="eyebrow">REACTION METER</div>
+   <h1>ポムの<br>リアクションラボ</h1>
+   <p class="intro">クリックの速さでゲージが変化。100%になったら、ギャグイベントが発生！</p>
+   <div class="meter-top"><span>リアクションゲージ</span><strong id="gaugeText">0<span>%</span></strong></div>
+   <div class="meter" role="progressbar" aria-label="リアクションゲージ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><div id="fill"></div></div>
+   <div class="stats"><div><span>累計クリック</span><strong id="clicks">0</strong></div><div><span>イベント回数</span><strong id="events">0</strong></div></div>
+   <div class="speed"><div class="speed-head"><span>クリックペース</span><strong id="pace">待機</strong></div>
+    <div class="speed-bars"><span data-pace="slow"></span><span data-pace="normal"></span><span data-pace="fast"></span></div>
+    <div class="speed-legend"><span>ゆっくり +5</span><span>普通 +10</span><span>連打 +15</span></div>
+   </div>
+   <div class="note"><span>✳</span><div><b>プロトタイプについて</b><p>静止画の切り替えと軽い動きで表現。動画生成AIは不要です。</p></div></div>
+</aside>
+</div>
+<footer>Ver.0.2 <span>・</span> 1キャラクター / 1イベント <span>・</span> ローカル実行</footer>
+</main>
+<script src="config.js"></script><script src="game.js"></script>
+</body>
+</html>
